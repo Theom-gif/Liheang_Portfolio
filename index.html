@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Rivera - Web Developer</title>
+    <title>Liheang HENG - Web Developer</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <!-- Navigation -->
     <header class="header">
         <nav class="nav container">
-            <div class="logo">Alex<span>.dev</span></div>
+            <div class="logo">Liheang<span> HENG</span></div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -25,24 +25,79 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="container hero-content"> 
-            <h1>Hi, I'm <span>Liheang</span></h1>
-            <p class="subtitle">Web Developer | HTML • CSS • JavaScript</p>
-            <p>I build clean, responsive, and fast websites that look great on all devices.</p>
-            <a href="#projects" class="btn">See My Work</a>
+        <div class="hero-shape hero-shape-one"></div>
+        <div class="hero-shape hero-shape-two"></div>
+        <div class="container hero-layout">
+            <div class="hero-copy">
+                <p class="eyebrow">Available for freelance and collaboration</p>
+                <h1>Hi, I'm <span>Liheang</span></h1>
+                <p class="subtitle">Web Developer | HTML / CSS / JavaScript</p>
+                <p class="hero-description">I build clean, responsive, and fast websites with a polished look, clear structure, and smooth interactions.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">See My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>5+</strong>
+                        <span>Projects crafted</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Responsive</strong>
+                        <span>Mobile-first layouts</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Fast</strong>
+                        <span>Simple, efficient builds</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <img src="images/image copy 2.png" alt="Liheang portfolio portrait" class="hero-image" loading="lazy">
+                    <div class="hero-card-body">
+                        <p class="hero-card-label">Frontend Focus</p>
+                        <h2>Modern design with clear UX</h2>
+                        <p>I like making pages feel calm, readable, and visually balanced.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- About -->
     <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-grid">
-                <img src="/images/image copy.png" alt="Alex Rivera" class="profile-img">
-                <div class="about-text">
-                    <p>I'm a passionate web developer focused on creating beautiful and functional websites using modern HTML5, CSS3, and vanilla JavaScript.</p>
-                    <p>I love clean code, pixel-perfect design, and making the web faster and more accessible. I may only use "a little" JavaScript — but I use it wisely!</p>
-                    <p>When I'm not coding, you'll find me learning new tools, taking photos, or enjoying good coffee.</p>
+            <div class="section-heading">
+                <p class="section-kicker">Who I Am</p>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-panel">
+                <div class="about-media">
+                    <img src="images/image copy 2.png" alt="Liheang portrait" class="profile-img">
+                    <div class="about-fact">
+                        <span class="about-fact-label">Current Focus</span>
+                        <strong>IT Web Programming at PNC</strong>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="about-lead">I am an IT Web Programming student at Passerelles Numeriques Cambodia, expected to graduate in January 2027. I focus on building clean, responsive web applications with HTML, CSS, JavaScript, PHP, and Laravel.</p>
+                    <p>Through real-world projects like an e-commerce platform, POS system, quiz management system, and e-library system, I have gained experience in frontend development, backend logic, database management, and teamwork.</p>
+                    <p>I enjoy learning new technologies, solving problems with clean code, and growing into a full-stack developer who can contribute to reliable digital solutions.</p>
+                    <div class="about-highlights">
+                        <div class="about-highlight">
+                            <strong>2027</strong>
+                            <span>Expected graduation</span>
+                        </div>
+                        <div class="about-highlight">
+                            <strong>4+</strong>
+                            <span>Real-world projects</span>
+                        </div>
+                        <div class="about-highlight">
+                            <strong>Full-stack</strong>
+                            <span>Growth goal</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -52,26 +107,34 @@
     <section id="skills" class="section bg-light">
         <div class="container">
             <h2 class="section-title">My Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <span>HTML5</span>
-                    <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span>CSS3 / SCSS</span>
-                    <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span>JavaScript (ES6+)</span>
-                    <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span>Responsive Design</span>
-                    <div class="skill-bar"><div class="skill-progress" data-width="92%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span>Git & GitHub</span>
-                    <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+            <p class="skills-intro">A more interactive view of the tools and technologies I use most often.</p>
+            <div class="skills-shell">
+                <aside class="skills-sidebar">
+                    <p class="skills-label">Filter skills</p>
+                    <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+                        <button type="button" class="skill-tab is-active" data-filter="all">All</button>
+                        <button type="button" class="skill-tab" data-filter="frontend">Frontend</button>
+                        <button type="button" class="skill-tab" data-filter="tools">Tools</button>
+                        <button type="button" class="skill-tab" data-filter="backend">Backend</button>
+                        <button type="button" class="skill-tab" data-filter="productivity">Productivity</button>
+                        <button type="button" class="skill-tab" data-filter="cloud">Cloud</button>
+                    </div>
+                    <div class="skills-highlight">
+                        <p class="skills-label">Selected skill</p>
+                        <div class="featured-skill" id="featured-skill">
+                            <span class="featured-badge">Frontend</span>
+                            <h3>JavaScript</h3>
+                            <p>Interactive logic, DOM updates, and clean UI behavior.</p>
+                            <div class="featured-meta">
+                                <span>Level</span>
+                                <strong>70%</strong>
+                            </div>
+                            <div class="featured-bar"><div class="featured-fill" style="width: 70%;"></div></div>
+                        </div>
+                    </div>
+                </aside>
+                <div class="skills-main">
+                    <div class="skills-cards" id="skills-cards"></div>
                 </div>
             </div>
         </div>
@@ -83,13 +146,26 @@
             <h2 class="section-title">Recent Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
+                    <div class="project-thumb" style="background-image: url('images/image.png')"></div>
+                    <div class="project-info">
+                        <h3>E-Library System</h3>
+                        <p>A full web-based e-library platform built with React.js and Laravel, focused on smooth browsing, book management, and a clean user experience. I worked with GitHub and Jira, and served as Scrum Master during the project.</p>
+                        <div class="tags">React.js / Laravel / GitHub / Jira / Scrum Master</div>
+                        <div class="project-links">
+                            <a href="https://e-library.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> /
+                            <a href="https://e-library-portal.app/login" target="_blank" rel="noopener noreferrer">Portal Login</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
                     <div class="project-thumb" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=400&fit=crop')"></div>
                     <div class="project-info">
                         <h3>Modern Restaurant Site</h3>
                         <p>Fully responsive restaurant website with menu, gallery, and booking form.</p>
-                        <div class="tags">HTML • CSS • JavaScript</div>
+                        <div class="tags">HTML / CSS / JavaScript</div>
                         <div class="project-links">
-                            <a href="#" target="_blank">Live Demo</a> • 
+                            <a href="#" target="_blank">Live Demo</a> /
                             <a href="#" target="_blank">Source Code</a>
                         </div>
                     </div>
@@ -100,9 +176,9 @@
                     <div class="project-info">
                         <h3>Finance Dashboard</h3>
                         <p>Clean and professional dashboard with charts and dark mode toggle.</p>
-                        <div class="tags">HTML • CSS • JavaScript</div>
+                        <div class="tags">HTML / CSS / JavaScript</div>
                         <div class="project-links">
-                            <a href="#" target="_blank">Live Demo</a> • 
+                            <a href="#" target="_blank">Live Demo</a> /
                             <a href="#" target="_blank">Source Code</a>
                         </div>
                     </div>
@@ -113,9 +189,9 @@
                     <div class="project-info">
                         <h3>TaskFlow - Todo App</h3>
                         <p>Interactive todo app with drag & drop, local storage, and smooth animations.</p>
-                        <div class="tags">HTML • CSS • JavaScript</div>
+                        <div class="tags">HTML / CSS / JavaScript</div>
                         <div class="project-links">
-                            <a href="#" target="_blank">Live Demo</a> • 
+                            <a href="#" target="_blank">Live Demo</a> /
                             <a href="#" target="_blank">Source Code</a>
                         </div>
                     </div>
@@ -128,7 +204,7 @@
     <section id="contact" class="section bg-light">
         <div class="container">
             <h2 class="section-title">Get In Touch</h2>
-            <p style="text-align:center; max-width:700px; margin:0 auto 40px;">
+            <p class="contact-intro">
                 I'm currently open for freelance work and new opportunities.<br>Let's build something amazing together!
             </p>
             <div class="contact-info">
@@ -144,7 +220,7 @@
     </section>
 
     <footer>
-        <p>© 2025 Alex Rivera • Made with ❤️ and lots of code</p>
+        <p>&copy; 2025 Liheang HENG. Made with &hearts; and lots of code.</p>
     </footer>
 
     <script src="js/script.js"></script>
