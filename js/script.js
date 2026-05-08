@@ -1,4 +1,74 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const eyebrow = document.querySelector(".eyebrow");
+    const subtitle = document.querySelector(".subtitle");
+    const heroDescription = document.querySelector(".hero-description");
+
+    function wait(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function typeText(element, text, speed) {
+        if (!element) {
+            return Promise.resolve();
+        }
+
+        const characters = Array.from(text);
+        element.textContent = "";
+        element.classList.add("typing-text", "is-typing");
+
+        return new Promise((resolve) => {
+            let index = 0;
+
+            function step() {
+                element.textContent = characters.slice(0, index).join("");
+                index += 1;
+
+                if (index <= characters.length) {
+                    const jitter = Math.floor(Math.random() * 18);
+                    setTimeout(step, speed + jitter);
+                } else {
+                    element.classList.remove("is-typing");
+                    resolve();
+                }
+            }
+
+            step();
+        });
+    }
+
+    async function animateHeroCopy() {
+        if (!eyebrow || !subtitle || !heroDescription) {
+            return;
+        }
+
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const heroLines = {
+            eyebrow: eyebrow.textContent.trim(),
+            subtitle: subtitle.textContent.trim(),
+            description: heroDescription.textContent.trim()
+        };
+
+        if (prefersReducedMotion) {
+            eyebrow.textContent = heroLines.eyebrow;
+            subtitle.textContent = heroLines.subtitle;
+            heroDescription.textContent = heroLines.description;
+            return;
+        }
+
+        eyebrow.textContent = "";
+        subtitle.textContent = "";
+        heroDescription.textContent = "";
+
+        await wait(200);
+        await typeText(eyebrow, heroLines.eyebrow, 22);
+        await wait(180);
+        await typeText(subtitle, heroLines.subtitle, 18);
+        await wait(220);
+        await typeText(heroDescription, heroLines.description, 12);
+    }
+
+    animateHeroCopy();
+
     const skillData = [
         {
             name: "HTML5",
