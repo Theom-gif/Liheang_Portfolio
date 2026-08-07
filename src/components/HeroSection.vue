@@ -13,7 +13,7 @@
                 <h1 class="hero-title">
                     I'm <span class="highlight">Liheang,</span><br/>
                     Web Developer<br/>
-                    <span class="sub-highlight">HTML / CSS / JS.</span>
+                    <span class="sub-highlight">Vue &amp; Laravel.</span>
                 </h1>
                 
                 <p class="hero-desc" ref="heroDescRef">
