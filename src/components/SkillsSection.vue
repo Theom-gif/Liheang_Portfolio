@@ -1,83 +1,139 @@
 <template>
-    <section id="skills" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">My Skills</h2>
-            <p class="skills-intro">The tools and technologies I use to bring ideas to life.</p>
-            
-            <div class="skills-tabs-container">
-                <div class="skills-tabs" role="tablist" aria-label="Skill categories">
-                    <button 
-                        type="button" 
-                        v-for="tab in tabs" 
-                        :key="tab.filter"
-                        class="skill-tab" 
-                        :class="{ 'is-active': activeFilter === tab.filter }" 
-                        @click="setFilter(tab.filter)"
-                    >
-                        {{ tab.label }}
-                    </button>
-                </div>
+    <section id="skills" class="section skills-section">
+        <div class="container skills-container">
+            <div class="skills-header">
+                <span class="eyebrow">— MY FAVORITE SKILLS</span>
+                <h2 class="title">
+                    <span class="title-light">Exploring the Skills</span><br/>
+                    <span class="title-bold">Behind My Designs</span>
+                </h2>
             </div>
 
-            <div class="skills-cards-simple">
-                <div 
-                    v-for="skill in filteredSkills" 
-                    :key="skill.name"
-                    class="skill-card-simple"
-                >
-                    <div class="skill-card-header">
-                        <h3>{{ skill.name }}</h3>
-                        <span class="skill-level-text">{{ skill.level }}%</span>
+            <div class="skills-showcase">
+                <div class="skill-pill-container" v-for="skill in tools" :key="skill.name">
+                    <div class="skill-pill">
+                        <div class="skill-icon-wrapper">
+                             <div class="skill-icon" :style="{ color: skill.color }">
+                                 {{ skill.short }}
+                             </div>
+                        </div>
+                        <div class="skill-percentage">{{ skill.level }}%</div>
                     </div>
-                    <div class="skill-track-simple">
-                        <div class="skill-fill-simple" :style="{ width: `${skill.level}%` }"></div>
-                    </div>
-                    <p class="skill-desc-simple">{{ skill.description }}</p>
-                    <div class="skill-tags-simple">
-                        <span class="skill-tag-simple" v-for="tag in skill.tags" :key="tag">{{ tag }}</span>
-                    </div>
+                    <p class="skill-name">{{ skill.name }}</p>
                 </div>
             </div>
-            
-            <p class="contact-intro" style="text-align: center; margin-top: 2rem;" v-if="filteredSkills.length === 0">
-                No skills found for this category.
-            </p>
         </div>
     </section>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-
-const skillData = [
-    { name: "CSS3 / SCSS", category: "frontend", level: 90, description: "Layouts, visual polish, responsive design, and reusable styling.", tags: ["Layout", "Animation", "Design"] },
-    { name: "JavaScript", category: "frontend", level: 70, description: "Interactive logic, DOM updates, and dynamic UI behavior.", tags: ["ES6+", "DOM", "UI"] },
-    { name: "Responsive Design", category: "frontend", level: 92, description: "Mobile-first interfaces that adapt smoothly to every screen.", tags: ["Mobile First", "Flexible", "Cross-device"] },
-    { name: "Vue.js", category: "frontend", level: 75, description: "Component-driven interfaces with reactive data binding and a clean developer experience.", tags: ["Components", "Composition API", "Vite"] },
-    { name: "GitHub", category: "tools", level: 85, description: "Code hosting, collaboration, pull requests, and project tracking.", tags: ["Repo", "PRs", "Collab"] },
-    { name: "Jira", category: "productivity", level: 75, description: "Task tracking, sprint planning, and team workflow organization.", tags: ["Agile", "Tasks", "Sprint"] },
-    { name: "Laravel", category: "backend", level: 70, description: "PHP application structure, routing, and backend feature delivery.", tags: ["PHP", "MVC", "API"] },
-    { name: "AWS", category: "cloud", level: 65, description: "Basic cloud deployment, hosting, and infrastructure awareness.", tags: ["Deploy", "Cloud", "Services"] },
-    { name: "WordPress", category: "backend", level: 78, description: "Site setup, customization, and content management workflows.", tags: ["CMS", "Themes", "Plugins"] }
+const tools = [
+    { name: "CSS3 / SCSS", level: 90, short: "CSS", color: "#2563eb" },
+    { name: "JavaScript", level: 70, short: "JS", color: "#eab308" },
+    { name: "Vue.js", level: 75, short: "Vue", color: "#10b981" },
+    { name: "GitHub", level: 85, short: "Git", color: "#1f2937" },
+    { name: "Jira", level: 75, short: "Jira", color: "#2563eb" },
+    { name: "Laravel", level: 70, short: "PHP", color: "#ef4444" },
+    { name: "AWS", level: 65, short: "AWS", color: "#f97316" },
+    { name: "WordPress", level: 78, short: "WP", color: "#3b82f6" }
 ];
-
-const tabs = [
-    { label: 'All', filter: 'all' },
-    { label: 'Frontend', filter: 'frontend' },
-    { label: 'Tools', filter: 'tools' },
-    { label: 'Backend', filter: 'backend' },
-    { label: 'Productivity', filter: 'productivity' },
-    { label: 'Cloud', filter: 'cloud' }
-]
-
-const activeFilter = ref('all')
-
-const filteredSkills = computed(() => {
-    if (activeFilter.value === 'all') return skillData
-    return skillData.filter(skill => skill.category === activeFilter.value)
-})
-
-function setFilter(filter) {
-    activeFilter.value = filter
-}
 </script>
+
+<style scoped>
+.skills-section {
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.skills-header {
+    margin-bottom: 4rem;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1.2rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0;
+    font-family: var(--heading, 'Outfit', sans-serif);
+}
+
+.title-light {
+    color: #f59e0b;
+    font-weight: 400;
+}
+
+.title-bold {
+    color: #111827;
+    font-weight: 800;
+}
+
+.skills-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.skill-pill-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.skill-pill {
+    background-color: #f8f9fa;
+    border-radius: 999px;
+    padding: 10px 10px 24px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.skill-icon-wrapper {
+    background-color: #ffffff;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.skill-icon {
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.skill-percentage {
+    font-weight: 800;
+    color: #111827;
+    font-size: 1.15rem;
+}
+
+.skill-name {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+</style>
